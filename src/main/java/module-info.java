@@ -6,6 +6,7 @@ import com.guicedee.client.services.lifecycle.IGuiceModule;
 import com.guicedee.client.services.config.IGuiceScanModuleInclusions;
 
 module com.guicedee.activitymaster.profiles {
+    requires com.guicedee.jsonrepresentation;
 
 	//requires net.sf.uadetector.core;
 	requires org.json;
