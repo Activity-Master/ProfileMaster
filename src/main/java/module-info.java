@@ -31,6 +31,11 @@ module com.guicedee.activitymaster.profiles {
 	exports com.guicedee.activitymaster.profiles.services.enumerations;
 
 	provides IMasterSystem with ProfileSystem;
+	provides com.guicedee.activitymaster.fsdm.client.services.systems.ISystemUpdate
+			with com.guicedee.activitymaster.profiles.implementations.updates.ProfileAttributeChoicesInstall,
+			     com.guicedee.activitymaster.profiles.implementations.updates.ProfileMasterInstall,
+			     com.guicedee.activitymaster.profiles.implementations.updates.ProfileNameRealmsInstall,
+			     com.guicedee.activitymaster.profiles.implementations.updates.ProfileProtectedValuesInstall;
 	provides com.guicedee.activitymaster.fsdm.plugins.IAgeProfileProvider
 			with com.guicedee.activitymaster.profiles.implementations.ProfileAgeProfileProvider;
 	

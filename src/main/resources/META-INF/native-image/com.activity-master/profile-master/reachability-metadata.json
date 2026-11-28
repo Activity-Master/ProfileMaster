@@ -1,0 +1,68 @@
+{
+  "reflection": [
+    {
+      "type": "com.guicedee.activitymaster.profiles.ProfileLanguageSelections",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "classifications"
+        },
+        {
+          "name": "flags"
+        },
+        {
+          "name": "parties"
+        },
+        {
+          "name": "security"
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.profiles.ProfileService",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "activeFlags"
+        },
+        {
+          "name": "addresses"
+        },
+        {
+          "name": "classifications"
+        },
+        {
+          "name": "involvedPartyService"
+        },
+        {
+          "name": "languages"
+        },
+        {
+          "name": "passwordsService"
+        },
+        {
+          "name": "rolesService"
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.profiles.RolesService",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}
