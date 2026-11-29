@@ -14,13 +14,17 @@ import java.util.UUID;
 
 /** Supplies the profile date of birth and residential address country for age restrictions. */
 public class ProfileAgeProfileProvider implements IAgeProfileProvider {
-    @Inject private ISystemsService<?> systems;
-    @Inject private IProfileService<?> profiles;
+    @Inject
+    private ISystemsService<?> systems;
+
+    @Inject
+    private IProfileService<?> profiles;
 
     @Override
     public Uni<LocalDate> dateOfBirth(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise, UUID partyId) {
         return systems.doesSystemExist(session, enterprise, IProfileService.ProfileSystemName)
-                .chain(exists -> !exists ? Uni.createFrom().nullItem()
+                .chain(exists -> !exists
+                        ? Uni.createFrom().nullItem()
                         : profiles.getProtectedAttribute(session, enterprise, partyId, "DateOfBirth")
                                 .map(ProfileAgeProfileProvider::dateOfBirth));
     }
@@ -28,8 +32,8 @@ public class ProfileAgeProfileProvider implements IAgeProfileProvider {
     @Override
     public Uni<String> country(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise, UUID partyId) {
         return systems.doesSystemExist(session, enterprise, IProfileService.ProfileSystemName)
-                .chain(exists -> !exists ? Uni.createFrom().nullItem()
-                        : profiles.getAgeCountry(session, enterprise, partyId));
+                .chain(exists ->
+                        !exists ? Uni.createFrom().nullItem() : profiles.getAgeCountry(session, enterprise, partyId));
     }
 
     static LocalDate dateOfBirth(String value) {
@@ -41,5 +45,4 @@ public class ProfileAgeProfileProvider implements IAgeProfileProvider {
             return null;
         }
     }
-
 }

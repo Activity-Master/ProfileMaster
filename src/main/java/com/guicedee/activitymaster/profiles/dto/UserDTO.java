@@ -21,13 +21,9 @@ import static com.guicedee.modules.services.jsonrepresentation.ObjectBinderKeys.
 @SuppressWarnings({"MissingClassJavaDoc", "unused"})
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JsonIgnoreProperties(ignoreUnknown = true)
-@JsonAutoDetect(fieldVisibility = ANY,
-        getterVisibility = NONE,
-        setterVisibility = NONE)
+@JsonAutoDetect(fieldVisibility = ANY, getterVisibility = NONE, setterVisibility = NONE)
 @Log4j2
-public class UserDTO<J extends UserDTO<J>>
-        implements Serializable, IJsonRepresentation<J>
-{
+public class UserDTO<J extends UserDTO<J>> implements Serializable, IJsonRepresentation<J> {
     @Serial
     private static final long serialVersionUID = 1L;
 
@@ -36,7 +32,7 @@ public class UserDTO<J extends UserDTO<J>>
      */
     private UUID identityToken;
 
-    private IEnterprise<?,?> enterprise;
+    private IEnterprise<?, ?> enterprise;
 
     @Override
     public String toString() {
@@ -55,8 +51,7 @@ public class UserDTO<J extends UserDTO<J>>
      * @return the string
      */
     private String objectAsString(Object o) throws JacksonException {
-        return get(DefaultObjectMapper)
-                .writeValueAsString(o);
+        return get(DefaultObjectMapper).writeValueAsString(o);
     }
 
     public UUID getIdentityToken() {
@@ -66,37 +61,33 @@ public class UserDTO<J extends UserDTO<J>>
     public @org.jspecify.annotations.NonNull J setIdentityToken(java.util.UUID identityToken) {
         this.identityToken = identityToken;
         //noinspection unchecked
-        return (J)this;
+        return (J) this;
     }
 
-    public IEnterprise<?,?> getEnterprise() {
+    public IEnterprise<?, ?> getEnterprise() {
         return this.enterprise;
     }
 
-    public @org.jspecify.annotations.NonNull J setEnterprise(IEnterprise<?,?> enterprise) {
+    public @org.jspecify.annotations.NonNull J setEnterprise(IEnterprise<?, ?> enterprise) {
         this.enterprise = enterprise;
-		//noinspection unchecked
-		return (J) this;
+        //noinspection unchecked
+        return (J) this;
     }
-    
+
     @Override
-    public boolean equals(Object o)
-    {
-        if (this == o)
-        {
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (!(o instanceof UserDTO))
-        {
+        if (!(o instanceof UserDTO)) {
             return false;
         }
         UserDTO<?> userDTO = (UserDTO<?>) o;
         return Objects.equals(getIdentityToken(), userDTO.getIdentityToken());
     }
-    
+
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return Objects.hash(getIdentityToken());
     }
 }

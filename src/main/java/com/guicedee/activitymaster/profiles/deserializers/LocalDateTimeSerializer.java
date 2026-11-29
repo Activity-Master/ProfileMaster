@@ -8,18 +8,13 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class LocalDateTimeSerializer
-		extends ValueSerializer<LocalDateTime>
-{
-	public static String LocalDateTimeFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSSS";
+public class LocalDateTimeSerializer extends ValueSerializer<LocalDateTime> {
+    public static String LocalDateTimeFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSSSSSS";
 
-	public LocalDateTimeSerializer()
-	{
-	}
+    public LocalDateTimeSerializer() {}
 
-	@Override
-	public void serialize(LocalDateTime value, JsonGenerator generator, SerializationContext provider)
-	{
-		generator.writeString(value.format(DateTimeFormatter.ofPattern(LocalDateTimeFormat)));
-	}
+    @Override
+    public void serialize(LocalDateTime value, JsonGenerator generator, SerializationContext provider) {
+        generator.writeString(value.format(DateTimeFormatter.ofPattern(LocalDateTimeFormat)));
+    }
 }

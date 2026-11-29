@@ -13,26 +13,23 @@ import java.io.IOException;
 import java.time.Duration;
 import java.util.UUID;
 
-
-public class IInvolvedPartyDeserializer
-        extends ValueDeserializer<IInvolvedParty<?, ?>>
-{
+public class IInvolvedPartyDeserializer extends ValueDeserializer<IInvolvedParty<?, ?>> {
     @Override
-    public IInvolvedParty<?, ?> deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException
-    {
+    public IInvolvedParty<?, ?> deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
         String name = p.getValueAsString();
-        if(name == null)
-        {
+        if (name == null) {
             return null;
         }
         var factory = IGuiceContext.get(Mutiny.SessionFactory.class);
         return factory.openStatelessSession()
-                       .chain(session -> {
-                           IInvolvedPartyService<?> enterpriseService = com.guicedee.client.IGuiceContext.get(IInvolvedPartyService.class);
-                           return enterpriseService.findByID(session, UUID.fromString(name))
-                                   .eventually(session::close);
-                       })
-                       .await()
-                       .atMost(Duration.ofSeconds(50));
+                .chain(session -> {
+                    IInvolvedPartyService<?> enterpriseService =
+                            com.guicedee.client.IGuiceContext.get(IInvolvedPartyService.class);
+                    return enterpriseService
+                            .findByID(session, UUID.fromString(name))
+                            .eventually(session::close);
+                })
+                .await()
+                .atMost(Duration.ofSeconds(50));
     }
 }

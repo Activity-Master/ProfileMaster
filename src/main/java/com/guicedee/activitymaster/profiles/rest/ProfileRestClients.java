@@ -25,49 +25,47 @@ import java.util.UUID;
  *         .await().indefinitely();
  * }</pre>
  */
-public class ProfileRestClients
-{
-	@Endpoint(url = "${ACTIVITY_MASTER_HOST}/{enterpriseName}/profile/{systemName}/create", method = "POST")
-	@Named("ProfileCreateService")
-	private RestClient<ComprehensiveProfileDTO, ComprehensiveProfileDTO> profileCreate;
+public class ProfileRestClients {
+    @Endpoint(url = "${ACTIVITY_MASTER_HOST}/{enterpriseName}/profile/{systemName}/create", method = "POST")
+    @Named("ProfileCreateService")
+    private RestClient<ComprehensiveProfileDTO, ComprehensiveProfileDTO> profileCreate;
 
-	@Endpoint(url = "${ACTIVITY_MASTER_HOST}/{enterpriseName}/profile/{systemName}/update", method = "PUT")
-	@Named("ProfileUpdateService")
-	private RestClient<ComprehensiveProfileDTO, ComprehensiveProfileDTO> profileUpdate;
+    @Endpoint(url = "${ACTIVITY_MASTER_HOST}/{enterpriseName}/profile/{systemName}/update", method = "PUT")
+    @Named("ProfileUpdateService")
+    private RestClient<ComprehensiveProfileDTO, ComprehensiveProfileDTO> profileUpdate;
 
-	@Endpoint(url = "${ACTIVITY_MASTER_HOST}/{enterpriseName}/profile/{systemName}/find/{profileId}", method = "GET")
-	@Named("ProfileFindService")
-	private RestClient<Void, ComprehensiveProfileDTO> profileFind;
+    @Endpoint(url = "${ACTIVITY_MASTER_HOST}/{enterpriseName}/profile/{systemName}/find/{profileId}", method = "GET")
+    @Named("ProfileFindService")
+    private RestClient<Void, ComprehensiveProfileDTO> profileFind;
 
-	/**
-	 * Creates (or upserts) a comprehensive profile via the given requesting system.
-	 */
-	public Uni<ComprehensiveProfileDTO> createProfile(String systemName, ComprehensiveProfileDTO profile)
-	{
-		return profileCreate.pathParam("enterpriseName", ActivityMasterConfiguration.applicationEnterpriseName)
-				.pathParam("systemName", systemName)
-				.send(profile);
-	}
+    /**
+     * Creates (or upserts) a comprehensive profile via the given requesting system.
+     */
+    public Uni<ComprehensiveProfileDTO> createProfile(String systemName, ComprehensiveProfileDTO profile) {
+        return profileCreate
+                .pathParam("enterpriseName", ActivityMasterConfiguration.applicationEnterpriseName)
+                .pathParam("systemName", systemName)
+                .send(profile);
+    }
 
-	/**
-	 * Updates an existing comprehensive profile via the given requesting system.
-	 */
-	public Uni<ComprehensiveProfileDTO> updateProfile(String systemName, ComprehensiveProfileDTO profile)
-	{
-		return profileUpdate.pathParam("enterpriseName", ActivityMasterConfiguration.applicationEnterpriseName)
-				.pathParam("systemName", systemName)
-				.send(profile);
-	}
+    /**
+     * Updates an existing comprehensive profile via the given requesting system.
+     */
+    public Uni<ComprehensiveProfileDTO> updateProfile(String systemName, ComprehensiveProfileDTO profile) {
+        return profileUpdate
+                .pathParam("enterpriseName", ActivityMasterConfiguration.applicationEnterpriseName)
+                .pathParam("systemName", systemName)
+                .send(profile);
+    }
 
-	/**
-	 * Reads back a comprehensive profile by id via the given requesting system.
-	 */
-	public Uni<ComprehensiveProfileDTO> findProfile(String systemName, UUID profileId)
-	{
-		return profileFind.pathParam("enterpriseName", ActivityMasterConfiguration.applicationEnterpriseName)
-				.pathParam("systemName", systemName)
-				.pathParam("profileId", profileId.toString())
-				.send();
-	}
+    /**
+     * Reads back a comprehensive profile by id via the given requesting system.
+     */
+    public Uni<ComprehensiveProfileDTO> findProfile(String systemName, UUID profileId) {
+        return profileFind
+                .pathParam("enterpriseName", ActivityMasterConfiguration.applicationEnterpriseName)
+                .pathParam("systemName", systemName)
+                .pathParam("profileId", profileId.toString())
+                .send();
+    }
 }
-

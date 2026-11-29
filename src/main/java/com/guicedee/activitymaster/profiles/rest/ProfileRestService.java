@@ -32,80 +32,101 @@ import java.util.UUID;
 @Path("{enterprise}/profile")
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
-@Tag(name = "Profile", description = "Comprehensive individual-profile storage — names, demographics, contact, address, occupation, education, identification, social presence and more, backed by security-scoped involved parties.")
+@Tag(
+        name = "Profile",
+        description =
+                "Comprehensive individual-profile storage — names, demographics, contact, address, occupation, education, identification, social presence and more, backed by security-scoped involved parties.")
 @Log4j2
-public class ProfileRestService
-{
-	@Inject
-	private IProfileService<?> profileService;
+public class ProfileRestService {
+    @Inject
+    private IProfileService<?> profileService;
 
-	/**
-	 * Creates (or upserts) a comprehensive profile and returns the fully-hydrated stored profile.
-	 */
-	@POST
-	@Path("{requestingSystemName}/create")
-	@Operation(summary = "Create a comprehensive profile",
-			description = "Stores an individual's full profile (names, demographics, contact, occupation, etc.) and returns the hydrated profile including its generated id.")
-	@ApiResponse(responseCode = "200", description = "Profile created")
-	@ApiResponse(responseCode = "500", description = "Storage failure")
+    /**
+     * Creates (or upserts) a comprehensive profile and returns the fully-hydrated stored profile.
+     */
+    @POST
+    @Path("{requestingSystemName}/create")
+    @Operation(
+            summary = "Create a comprehensive profile",
+            description =
+                    "Stores an individual's full profile (names, demographics, contact, occupation, etc.) and returns the hydrated profile including its generated id.")
+    @ApiResponse(responseCode = "200", description = "Profile created")
+    @ApiResponse(responseCode = "500", description = "Storage failure")
+    public Uni<ComprehensiveProfileDTO> create(
+            @Parameter(description = "Owning enterprise name") @PathParam("enterprise") String enterpriseName,
+            @Parameter(description = "Requesting system name (security scope)") @PathParam("requestingSystemName")
+                    String systemName,
+            ComprehensiveProfileDTO profile) {
+        return save(enterpriseName, systemName, profile);
+    }
 
-	public Uni<ComprehensiveProfileDTO> create(@Parameter(description = "Owning enterprise name") @PathParam("enterprise") String enterpriseName,
-	                                           @Parameter(description = "Requesting system name (security scope)") @PathParam("requestingSystemName") String systemName,
-	                                           ComprehensiveProfileDTO profile)
-	{
-		return save(enterpriseName, systemName, profile);
-	}
+    /**
+     * Updates an existing comprehensive profile (identified by its {@code profileId}) and returns the
+     * fully-hydrated stored profile.
+     */
+    @PUT
+    @Path("{requestingSystemName}/update")
+    @Operation(
+            summary = "Update a comprehensive profile",
+            description =
+                    "Updates an existing individual's full profile (identified by profileId) and returns the hydrated profile. Only supplied fields are written.")
+    @ApiResponse(responseCode = "200", description = "Profile updated")
+    @ApiResponse(responseCode = "500", description = "Storage failure")
+    public Uni<ComprehensiveProfileDTO> update(
+            @Parameter(description = "Owning enterprise name") @PathParam("enterprise") String enterpriseName,
+            @Parameter(description = "Requesting system name (security scope)") @PathParam("requestingSystemName")
+                    String systemName,
+            ComprehensiveProfileDTO profile) {
+        return save(enterpriseName, systemName, profile);
+    }
 
-	/**
-	 * Updates an existing comprehensive profile (identified by its {@code profileId}) and returns the
-	 * fully-hydrated stored profile.
-	 */
-	@PUT
-	@Path("{requestingSystemName}/update")
-	@Operation(summary = "Update a comprehensive profile",
-			description = "Updates an existing individual's full profile (identified by profileId) and returns the hydrated profile. Only supplied fields are written.")
-	@ApiResponse(responseCode = "200", description = "Profile updated")
-	@ApiResponse(responseCode = "500", description = "Storage failure")
-	public Uni<ComprehensiveProfileDTO> update(@Parameter(description = "Owning enterprise name") @PathParam("enterprise") String enterpriseName,
-	                                           @Parameter(description = "Requesting system name (security scope)") @PathParam("requestingSystemName") String systemName,
-	                                           ComprehensiveProfileDTO profile)
-	{
-		return save(enterpriseName, systemName, profile);
-	}
+    /**
+     * Reads back the comprehensive profile for the given profile id.
+     */
+    @GET
+    @Path("{requestingSystemName}/find/{profileId}")
+    @Operation(
+            summary = "Find a comprehensive profile by id",
+            description =
+                    "Reads back the full profile for the given profile id, hydrating every stored name and attribute.")
+    @ApiResponse(responseCode = "200", description = "Profile found")
+    @ApiResponse(responseCode = "500", description = "Lookup failure")
+    public Uni<ComprehensiveProfileDTO> find(
+            @Parameter(description = "Owning enterprise name") @PathParam("enterprise") String enterpriseName,
+            @Parameter(description = "Requesting system name (security scope)") @PathParam("requestingSystemName")
+                    String systemName,
+            @Parameter(description = "Profile id (UUID)") @PathParam("profileId") String profileId) {
+        UUID id = UUID.fromString(profileId);
+        return SessionUtils.<ComprehensiveProfileDTO>withActivityMaster(enterpriseName, systemName, tuple -> {
+                    Mutiny.StatelessSession session = tuple.getItem1();
+                    IEnterprise<?, ?> enterprise = tuple.getItem2();
+                    return profileService.getProfile(session, enterprise, id);
+                })
+                .onFailure()
+                .invoke(e -> log.error(
+                        "Error finding profile {} for enterprise {} and system {}: {}",
+                        profileId,
+                        enterpriseName,
+                        systemName,
+                        e.getMessage(),
+                        e));
+    }
 
-	/**
-	 * Reads back the comprehensive profile for the given profile id.
-	 */
-	@GET
-	@Path("{requestingSystemName}/find/{profileId}")
-	@Operation(summary = "Find a comprehensive profile by id",
-			description = "Reads back the full profile for the given profile id, hydrating every stored name and attribute.")
-	@ApiResponse(responseCode = "200", description = "Profile found")
-	@ApiResponse(responseCode = "500", description = "Lookup failure")
-	public Uni<ComprehensiveProfileDTO> find(@Parameter(description = "Owning enterprise name") @PathParam("enterprise") String enterpriseName,
-	                                         @Parameter(description = "Requesting system name (security scope)") @PathParam("requestingSystemName") String systemName,
-	                                         @Parameter(description = "Profile id (UUID)") @PathParam("profileId") String profileId)
-	{
-		UUID id = UUID.fromString(profileId);
-		return SessionUtils.<ComprehensiveProfileDTO>withActivityMaster(enterpriseName, systemName, tuple -> {
-			Mutiny.StatelessSession session = tuple.getItem1();
-			IEnterprise<?, ?> enterprise = tuple.getItem2();
-			return profileService.getProfile(session, enterprise, id);
-		}).onFailure().invoke(e ->
-				log.error("Error finding profile {} for enterprise {} and system {}: {}",
-						profileId, enterpriseName, systemName, e.getMessage(), e));
-	}
-
-	private Uni<ComprehensiveProfileDTO> save(String enterpriseName, String systemName, ComprehensiveProfileDTO profile)
-	{
-		return SessionUtils.<ComprehensiveProfileDTO>withActivityMaster(enterpriseName, systemName, tuple -> {
-			Mutiny.StatelessSession session = tuple.getItem1();
-			IEnterprise<?, ?> enterprise = tuple.getItem2();
-			return profileService.saveProfile(session, enterprise, profile)
-					.chain(id -> profileService.getProfile(session, enterprise, id));
-		}).onFailure().invoke(e ->
-				log.error("Error saving profile for enterprise {} and system {}: {}",
-						enterpriseName, systemName, e.getMessage(), e));
-	}
+    private Uni<ComprehensiveProfileDTO> save(
+            String enterpriseName, String systemName, ComprehensiveProfileDTO profile) {
+        return SessionUtils.<ComprehensiveProfileDTO>withActivityMaster(enterpriseName, systemName, tuple -> {
+                    Mutiny.StatelessSession session = tuple.getItem1();
+                    IEnterprise<?, ?> enterprise = tuple.getItem2();
+                    return profileService
+                            .saveProfile(session, enterprise, profile)
+                            .chain(id -> profileService.getProfile(session, enterprise, id));
+                })
+                .onFailure()
+                .invoke(e -> log.error(
+                        "Error saving profile for enterprise {} and system {}: {}",
+                        enterpriseName,
+                        systemName,
+                        e.getMessage(),
+                        e));
+    }
 }
-

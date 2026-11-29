@@ -18,27 +18,32 @@ import org.hibernate.reactive.mutiny.Mutiny;
  * A separate update so enterprises that already applied {@link ProfileMasterInstall} receive it.
  */
 @SortedUpdate(sortOrder = 51, taskCount = 1)
-public class ProfileNameRealmsInstall implements ISystemUpdate
-{
+public class ProfileNameRealmsInstall implements ISystemUpdate {
     private static final Logger log = LogManager.getLogger(ProfileNameRealmsInstall.class);
 
     @Override
-    public Uni<Boolean> update(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise)
-    {
-        IClassificationService<?> classificationService = com.guicedee.client.IGuiceContext.get(IClassificationService.class);
+    public Uni<Boolean> update(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise) {
+        IClassificationService<?> classificationService =
+                com.guicedee.client.IGuiceContext.get(IClassificationService.class);
         ProfileSystem system = com.guicedee.client.IGuiceContext.get(ProfileSystem.class);
 
         return system.getSystem(session, enterprise)
-            .chain(profileSystem -> system.getSystemToken(session, enterprise)
-                .chain(systemToken -> Multi.createFrom().items(ProfileNameRealms.values())
-                    .onItem().transformToUniAndConcatenate(realm -> classificationService.create(session,
-                            realm.name(),
-                            realm.classificationDescription(),
-                            EnterpriseClassificationDataConcepts.InvolvedPartyXInvolvedPartyNameType,
-                            profileSystem,
-                            systemToken))
-                    .collect().last()))
-            .map(result -> true)
-            .onFailure().invoke(error -> log.error("Error creating profile name realms (stateless): {}", error.getMessage(), error));
+                .chain(profileSystem -> system.getSystemToken(session, enterprise)
+                        .chain(systemToken -> Multi.createFrom()
+                                .items(ProfileNameRealms.values())
+                                .onItem()
+                                .transformToUniAndConcatenate(realm -> classificationService.create(
+                                        session,
+                                        realm.name(),
+                                        realm.classificationDescription(),
+                                        EnterpriseClassificationDataConcepts.InvolvedPartyXInvolvedPartyNameType,
+                                        profileSystem,
+                                        systemToken))
+                                .collect()
+                                .last()))
+                .map(result -> true)
+                .onFailure()
+                .invoke(error ->
+                        log.error("Error creating profile name realms (stateless): {}", error.getMessage(), error));
     }
 }
