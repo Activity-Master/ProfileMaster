@@ -423,7 +423,7 @@ public class ProfileService implements IProfileService<ProfileService> {
                                             var geography =
                                                     address.geographies().get("Country");
                                             if ("Residential".equals(address.purpose()) && geography != null)
-                                                return session.get(
+                                                return session.find(
                                                                 com.guicedee.activitymaster.fsdm.db.entities.geography
                                                                         .Geography.class,
                                                                 geography)
