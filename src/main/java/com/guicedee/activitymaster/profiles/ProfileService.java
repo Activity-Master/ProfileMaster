@@ -1127,11 +1127,10 @@ public class ProfileService implements IProfileService<ProfileService> {
             Mutiny.StatelessSession session, ISystems<?, ?> system, UUID profileId, UUID token) {
         Pair<String, String> idTypes = new Pair<>(IdentificationTypeWebClientUUID.toString(), profileId.toString());
         // A failed duplicate insert aborts PostgreSQL's transaction, so check for the existing party first.
-        return session.createNativeQuery("SELECT COUNT(*) FROM party.involvedparty WHERE involvedpartyid = :id")
-                .setParameter("id", profileId)
-                .getSingleResult()
-                .chain(count -> ((Number) count).longValue() > 0
-                        ? Uni.createFrom().item(preppedParty(profileId))
+        var party = preppedParty(profileId);
+        return party.builder(session).find(profileId).exists()
+                .chain(exists -> exists
+                        ? Uni.createFrom().item(party)
                         : involvedPartyService.create(session, system, profileId, idTypes, true, token));
     }
 
