@@ -15,6 +15,15 @@
       ]
     },
     {
+      "type": "com.guicedee.activitymaster.profiles.dto.ProfileServiceDTO",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "com.guicedee.activitymaster.profiles.implementations.graphql.ProfileGraphQLSchemaProvider",
       "methods": [
         {
