@@ -1,0 +1,63 @@
+{
+  "reflection": [
+    {
+      "type": "com.guicedee.activitymaster.profiles.ProfileSystem",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "systemsService"
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.profiles.implementations.graphql.ProfileGraphQLSchemaProvider",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.profiles.implementations.updates.ProfileAttributeChoicesInstall",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.profiles.implementations.updates.ProfileMasterInstall",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.profiles.implementations.updates.ProfileNameRealmsInstall",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.profiles.implementations.updates.ProfileProtectedValuesInstall",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}
