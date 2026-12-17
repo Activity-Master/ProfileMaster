@@ -19,7 +19,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>guiced.net.representations</groupId>
+            <groupId>com.guicedee.representations</groupId>
             <artifactId>json-representation</artifactId>
         </dependency>
 
@@ -29,13 +29,13 @@
         </dependency>
 
         <dependency>
-            <groupId>guiced.net.services</groupId>
+            <groupId>com.guicedee.services</groupId>
             <artifactId>json</artifactId>
         </dependency>
 
 
         <dependency>
-            <groupId>guiced.net.services</groupId>
+            <groupId>com.guicedee.services</groupId>
             <artifactId>cache-annotations-ri-guice</artifactId>
         </dependency>
 
@@ -43,7 +43,7 @@
 
 
         <dependency>
-            <groupId>guiced.net.services</groupId>
+            <groupId>com.guicedee.services</groupId>
             <artifactId>testcontainers</artifactId>
             <scope>test</scope>
         </dependency>
