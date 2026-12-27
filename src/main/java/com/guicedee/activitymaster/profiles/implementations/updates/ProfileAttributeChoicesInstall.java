@@ -21,7 +21,7 @@ import org.hibernate.reactive.mutiny.Mutiny;
  * Installs profile-owned concepts, typed links, and default dropdown classifications under their
  * attribute parents (created by {@link ProfileMasterInstall}). Repeated installs retain custom choices.
  */
-@SortedUpdate(sortOrder = 52, taskCount = 1, force = true)
+@SortedUpdate(sortOrder = 52, taskCount = 1)
 public class ProfileAttributeChoicesInstall implements ISystemUpdate {
     private static final Logger log = LogManager.getLogger(ProfileAttributeChoicesInstall.class);
 

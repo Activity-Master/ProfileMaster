@@ -14,7 +14,7 @@ import io.smallrye.mutiny.Uni;
 import org.hibernate.reactive.mutiny.Mutiny;
 
 /** Installs protected profile identification types for existing and new enterprises. */
-@SortedUpdate(sortOrder = 53, taskCount = 1, force = true)
+@SortedUpdate(sortOrder = 53, taskCount = 1)
 public class ProfileProtectedValuesInstall implements ISystemUpdate {
     @Override
     public Uni<Boolean> update(Mutiny.StatelessSession session, IEnterprise<?, ?> enterprise) {
